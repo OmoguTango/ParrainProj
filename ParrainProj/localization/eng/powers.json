@@ -1,3 +1,8 @@
 {
-  
+  "PARRAINPROJ-GREVE_DU_FEU_POWER.description": "",
+  "PARRAINPROJ-GREVE_DU_FEU_POWER.smartDescription": "",
+  "PARRAINPROJ-GREVE_DU_FEU_POWER.title": "GreveDuFeuPower",
+  "PARRAINPROJ-DICE_POWER.description": "Your dice shows !Amount!. Cards react differently depending on the face shown.",
+  "PARRAINPROJ-DICE_POWER.smartDescription": "Your dice shows !Amount!. Cards react differently depending on the face shown.",
+  "PARRAINPROJ-DICE_POWER.title": "Dice"
 }
