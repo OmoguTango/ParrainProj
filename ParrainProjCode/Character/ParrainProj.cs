@@ -23,7 +23,10 @@ public class ParrainProj : PlaceholderCharacterModel
     public override IEnumerable<CardModel> StartingDeck =>
     [
         ModelDb.Card<StrikeParrain>(),
-        ModelDb.Card<DefendParrain>()
+        ModelDb.Card<TestField>(),
+        ModelDb.Card<DefendParrain>(),
+        ModelDb.Card<DefendParrain>(),
+        ModelDb.Card<GreveDuFeu>()
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>

@@ -1,6 +1,8 @@
+using BaseLib.Patches.Content;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
+using ParrainProj.ParrainProjCode.Piles;
 
 namespace ParrainProj.ParrainProjCode;
 
@@ -17,6 +19,8 @@ public partial class MainFile : Node
     {
         //If you want to use scripts defined in your mod for Godot scenes, uncomment the following line.
         //Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(Assembly.GetExecutingAssembly());
+
+        CustomPiles.RegisterCustomPile(FieldPile.FieldType, () => new FieldPile());
 
         Harmony harmony = new(ModId);
 
