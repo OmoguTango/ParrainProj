@@ -3,6 +3,7 @@ using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
 using ParrainProj.ParrainProjCode.Piles;
+using ParrainProj.ParrainProjCode.Nodes;
 
 namespace ParrainProj.ParrainProjCode;
 
@@ -21,6 +22,8 @@ public partial class MainFile : Node
         //Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(Assembly.GetExecutingAssembly());
 
         CustomPiles.RegisterCustomPile(FieldPile.FieldType, () => new FieldPile());
+        NSillageBar.Register();
+        NSillageBar.WarmUpJit();
 
         Harmony harmony = new(ModId);
 

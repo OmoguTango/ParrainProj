@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using ParrainProj.ParrainProjCode.Piles;
+using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
@@ -23,7 +24,8 @@ public class TestField() : ParrainProjCard(0,
     protected override bool IsPlayable =>
         CardPile.GetCards(Owner, FieldPile.FieldType).Count() < FieldPile.MaxCapacity;
 
-    protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play) => Task.CompletedTask;
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
+        => await SillagePower.SetValue(Owner.Creature, this, SillagePower.GetValue(Owner.Creature) + 3);
 
     protected override PileType GetResultPileTypeForCardPlay()
     {
