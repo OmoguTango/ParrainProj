@@ -24,6 +24,7 @@ public class ParrainProj : PlaceholderCharacterModel
     [
         ModelDb.Card<StrikeParrain>(),
         ModelDb.Card<TestField>(),
+        ModelDb.Card<TestFieldDrain>(),
         ModelDb.Card<DefendParrain>(),
         ModelDb.Card<DefendParrain>(),
         ModelDb.Card<GreveDuFeu>()

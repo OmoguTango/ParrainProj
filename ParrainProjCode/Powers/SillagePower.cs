@@ -1,6 +1,8 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
@@ -11,7 +13,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// <summary>Value-tracking counter power; the bar visual itself lives in NSillageBar.</summary>
 public class SillagePower : ParrainProjPower
 {
-    public const int MinValue = 1;
+    public const int MinValue = 0;
     public const int MaxValue = 6;
 
     public override PowerType Type => PowerType.Buff;
@@ -30,11 +32,21 @@ public class SillagePower : ParrainProjPower
         return base.AfterRemoved(oldOwner);
     }
 
-    private void PushValueToBar()
+    // Fires before RemoveAllPowersAfterDeath, so Owner is still valid here.
+    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+    {
+        if (creature == Owner && !wasRemovalPrevented)
+            WithBar(bar => bar.FadeOut());
+        return base.AfterDeath(choiceContext, creature, wasRemovalPrevented, deathAnimLength);
+    }
+
+    private void PushValueToBar() => WithBar(bar => bar.SetValue(Amount));
+
+    private static void WithBar(Action<NSillageBar> action)
     {
         NCombatUi? ui = NCombatRoom.Instance?.Ui;
         if (ui != null)
-            NSillageBar.For(ui).SetValue(Amount);
+            action(NSillageBar.For(ui));
     }
 
     public static int GetValue(Creature owner)
@@ -46,13 +58,30 @@ public class SillagePower : ParrainProjPower
         return v >= min && v <= max;
     }
 
-    /// <summary>Clamps to [MinValue, MaxValue] and applies the delta; cards should call this instead of CommonActions.Apply directly.</summary>
-    public static async Task SetValue(Creature owner, CardModel? source, int targetValue)
+    /// <summary>
+    /// Clamps to [MinValue, MaxValue] and sets the value; cards should call this instead of PowerCmd.Apply directly.
+    /// Uses PowerModel.SetAmount to bypass the non-overridable removal-at-zero check, so the power persists at 0
+    /// instead of being removed. A throwaway nonzero PowerCmd.Apply still fires first (before any SetAmount call)
+    /// to trigger normal "power applied" hooks/flash.
+    /// </summary>
+    public static async Task SetValue(PlayerChoiceContext choiceContext, Creature owner, CardModel source, int targetValue)
     {
         targetValue = Math.Clamp(targetValue, MinValue, MaxValue);
-        int current = GetValue(owner);
-        int delta = targetValue - current;
-        if (delta == 0) return;
-        await CommonActions.Apply<SillagePower>(owner, source, (decimal)delta, false);
+        SillagePower? power = owner.GetPower<SillagePower>();
+        if (power == null)
+        {
+            if (targetValue <= 0)
+            {
+                SillagePower? created = await PowerCmd.Apply<SillagePower>(choiceContext, owner, 1M, owner, source, false);
+                created?.SetAmount(Math.Max(targetValue, 0));
+                return;
+            }
+            await PowerCmd.Apply<SillagePower>(choiceContext, owner, targetValue, owner, source, false);
+            return;
+        }
+        if (power.Amount == targetValue) return;
+        if (targetValue < power.Amount)
+            await PowerCmd.Apply<SillagePower>(choiceContext, owner, 0M, owner, source, false);
+        power.SetAmount(targetValue);
     }
 }

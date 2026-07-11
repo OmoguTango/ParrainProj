@@ -23,7 +23,6 @@ public partial class MainFile : Node
 
         CustomPiles.RegisterCustomPile(FieldPile.FieldType, () => new FieldPile());
         NSillageBar.Register();
-        NSillageBar.WarmUpJit();
 
         Harmony harmony = new(ModId);
 

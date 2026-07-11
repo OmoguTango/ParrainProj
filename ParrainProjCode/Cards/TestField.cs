@@ -25,7 +25,7 @@ public class TestField() : ParrainProjCard(0,
         CardPile.GetCards(Owner, FieldPile.FieldType).Count() < FieldPile.MaxCapacity;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
-        => await SillagePower.SetValue(Owner.Creature, this, SillagePower.GetValue(Owner.Creature) + 3);
+        => await SillagePower.SetValue(choiceContext, Owner.Creature, this, SillagePower.GetValue(Owner.Creature) + 3);
 
     protected override PileType GetResultPileTypeForCardPlay()
     {
