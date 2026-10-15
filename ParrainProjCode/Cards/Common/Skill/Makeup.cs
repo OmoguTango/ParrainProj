@@ -1,0 +1,31 @@
+using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
+using ParrainProj.ParrainProjCode.Powers;
+
+namespace ParrainProj.ParrainProjCode.Cards;
+
+public class Makeup() : ParrainProjCard(1,
+    CardType.Skill, CardRarity.Common,
+    TargetType.Self)
+{
+    private const int SillageThreshold = 3;
+    private const int SillageShift = 1;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new BlockVar(6M, ValueProp.Move)
+    ];
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
+    {
+        await CommonActions.CardBlock(this, play);
+
+        int sillage = SillagePower.GetValue(Owner.Creature);
+        int shift = sillage > SillageThreshold ? SillageShift : -SillageShift;
+        await SillagePower.SetValue(choiceContext, Owner.Creature, this, sillage + shift);
+    }
+
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3M);
+}

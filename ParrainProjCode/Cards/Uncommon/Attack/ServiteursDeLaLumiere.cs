@@ -1,0 +1,39 @@
+using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
+using ParrainProj.ParrainProjCode.Powers;
+
+namespace ParrainProj.ParrainProjCode.Cards;
+
+public class ServiteursDeLaLumiere() : ParrainProjCard(3,
+    CardType.Attack, CardRarity.Uncommon,
+    TargetType.AnyEnemy)
+{
+    private const int SillageThreshold = 3;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new DamageVar(25M, ValueProp.Move),
+        new PowerVar<VulnerablePower>(2M)
+    ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VulnerablePower>()];
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
+    {
+        ArgumentNullException.ThrowIfNull(play.Target, "cardPlay.Target");
+        await CommonActions.CardAttack(this, play, vfx: "vfx/vfx_attack_slash").Execute(choiceContext);
+
+        if (SillagePower.GetValue(Owner.Creature) > SillageThreshold)
+            await CommonActions.Apply<VulnerablePower>(choiceContext, play.Target, this);
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(5M);
+        DynamicVars.Vulnerable.UpgradeValueBy(1M);
+    }
+}

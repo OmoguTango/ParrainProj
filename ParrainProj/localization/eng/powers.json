@@ -4,5 +4,11 @@
   "PARRAINPROJ-GREVE_DU_FEU_POWER.title": "GreveDuFeuPower",
   "PARRAINPROJ-SILLAGE_POWER.description": "Your sillage shows !Amount!. Cards react differently depending on the face shown.",
   "PARRAINPROJ-SILLAGE_POWER.smartDescription": "Your sillage shows !Amount!. Cards react differently depending on the face shown.",
-  "PARRAINPROJ-SILLAGE_POWER.title": "Sillage"
+  "PARRAINPROJ-SILLAGE_POWER.title": "Sillage",
+  "PARRAINPROJ-IMPROMPTU_POWER.description": "Whenever your Sillage changes, deal !Amount! damage to a random enemy.",
+  "PARRAINPROJ-IMPROMPTU_POWER.smartDescription": "Whenever your Sillage changes, deal !Amount! damage to a random enemy.",
+  "PARRAINPROJ-IMPROMPTU_POWER.title": "Impromptu",
+  "PARRAINPROJ-CHARISMA_POWER.description": "At the end of your turn, if your Sillage is 3 or 6, gain !Amount! Strength and !Amount! Dexterity.",
+  "PARRAINPROJ-CHARISMA_POWER.smartDescription": "At the end of your turn, if your Sillage is 3 or 6, gain !Amount! Strength and !Amount! Dexterity.",
+  "PARRAINPROJ-CHARISMA_POWER.title": "Charisma"
 }
