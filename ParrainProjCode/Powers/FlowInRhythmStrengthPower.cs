@@ -1,0 +1,8 @@
+using BaseLib.Abstracts;
+using MegaCrit.Sts2.Core.Models.Powers;
+using ParrainProj.ParrainProjCode.Cards;
+
+namespace ParrainProj.ParrainProjCode.Powers;
+
+/// <summary>Strength gained from Flow in Rhythm, removed at the end of the turn.</summary>
+public class FlowInRhythmStrengthPower : CustomTemporaryPowerModelWrapper<FlowInRhythm, StrengthPower>;
