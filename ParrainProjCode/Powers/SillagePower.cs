@@ -70,6 +70,18 @@ public class SillagePower : ParrainProjPower
         int oldValue = GetValue(owner);
         if (oldValue == targetValue) return;
 
+        // Showtime and Adage lock the value: the change is dropped (no listeners fire).
+        ShowtimePower? showtime = owner.GetPower<ShowtimePower>();
+        AdagePower? adage = owner.GetPower<AdagePower>();
+        if (showtime != null || adage != null)
+        {
+            if (showtime != null)
+                await showtime.OnSillageChangeBlocked();
+            if (adage != null)
+                await adage.OnSillageChangeBlocked();
+            return;
+        }
+
         SillagePower? power = owner.GetPower<SillagePower>();
         if (power == null)
         {
