@@ -9,7 +9,7 @@ using ParrainProj.ParrainProjCode.Powers;
 namespace ParrainProj.ParrainProjCode.Cards;
 
 public class ToursEnLAir() : ParrainProjCard(1,
-    CardType.Skill, CardRarity.Uncommon,
+    CardType.Skill, CardRarity.Common,
     TargetType.Self)
 {
     private const int SillageGain = 2;

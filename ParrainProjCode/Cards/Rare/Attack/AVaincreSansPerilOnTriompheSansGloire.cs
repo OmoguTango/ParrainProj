@@ -13,7 +13,8 @@ public class AVaincreSansPerilOnTriompheSansGloire() : ParrainProjCard(0,
 {
     protected override bool HasEnergyCostX => true;
 
-    // CalculationBase (18) + ExtraDamage (-4, upgraded -2) per card played this turn, floored at 0.
+    // CalculationBase (18) - ExtraDamage (4, upgraded 2) per card played this turn, floored at 0.
+    // ExtraDamage stays positive and the count is negated, as in vanilla PreciseCut, so the text reads "4 less".
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         ..MakeCalculatedDamage(18, static (card, _) =>
         {
@@ -21,9 +22,9 @@ public class AVaincreSansPerilOnTriompheSansGloire() : ParrainProjCard(0,
             int played = CombatManager.Instance.History.CardPlaysFinished
                 .Count(e => e.CardPlay.Card.Owner == card.Owner && e.HappenedThisTurn(card.CombatState));
             // Cap as a decimal so the damage stops at exactly 0 (e.g. 18 / 4 = 4.5).
-            decimal cap = card.DynamicVars.CalculationBase.BaseValue / -card.DynamicVars.ExtraDamage.BaseValue;
-            return Math.Min(played, cap);
-        }, -4)
+            decimal cap = card.DynamicVars.CalculationBase.BaseValue / card.DynamicVars.ExtraDamage.BaseValue;
+            return -Math.Min(played, cap);
+        }, 4)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
@@ -36,5 +37,5 @@ public class AVaincreSansPerilOnTriompheSansGloire() : ParrainProjCard(0,
         PlayerCmd.EndTurn(Owner, canBackOut: false);
     }
 
-    protected override void OnUpgrade() => DynamicVars.ExtraDamage.UpgradeValueBy(2M);
+    protected override void OnUpgrade() => DynamicVars.ExtraDamage.UpgradeValueBy(-2M);
 }

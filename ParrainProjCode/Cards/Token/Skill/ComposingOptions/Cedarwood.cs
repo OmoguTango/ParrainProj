@@ -6,7 +6,7 @@ namespace ParrainProj.ParrainProjCode.Cards;
 // Option card shown by Composing's selection grid; the effect (set Sillage to 6) is applied by Composing.
 public class Cedarwood() : ParrainProjCard(-1,
     CardType.Skill, CardRarity.Token,
-    TargetType.None)
+    TargetType.None), IComposingOption
 {
     protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
         => Task.CompletedTask;

@@ -7,8 +7,8 @@ using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
-public class Composing() : ParrainProjCard(1,
-    CardType.Skill, CardRarity.Common,
+public class Composing() : ParrainProjCard(0,
+    CardType.Skill, CardRarity.Token,
     TargetType.Self)
 {
     private const int LemonValue = 1;
@@ -51,5 +51,5 @@ public class Composing() : ParrainProjCard(1,
         await SillagePower.SetValue(choiceContext, Owner.Creature, this, value.Value);
     }
 
-    protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
+    protected override void OnUpgrade() => AddKeyword(CardKeyword.Retain);
 }

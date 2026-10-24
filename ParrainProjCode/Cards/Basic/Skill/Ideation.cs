@@ -11,7 +11,7 @@ public class Ideation() : ParrainProjCard(1,
     CardType.Skill, CardRarity.Basic,
     TargetType.Self)
 {
-    private const int SillageThreshold = 3;
+    private const int SillageThreshold = 2;
     private const int SillageGain = 2;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [

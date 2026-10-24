@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
 using ParrainProj.ParrainProjCode.Cards;
+using ParrainProj.ParrainProjCode.Relics;
 
 namespace ParrainProj.ParrainProjCode.Character;
 
@@ -23,16 +24,20 @@ public class ParrainProj : PlaceholderCharacterModel
     public override IEnumerable<CardModel> StartingDeck =>
     [
         ModelDb.Card<StrikeParrain>(),
-        ModelDb.Card<TestField>(),
-        ModelDb.Card<TestFieldDrain>(),
+        ModelDb.Card<StrikeParrain>(),
+        ModelDb.Card<StrikeParrain>(),
+        ModelDb.Card<StrikeParrain>(),
         ModelDb.Card<DefendParrain>(),
         ModelDb.Card<DefendParrain>(),
-        ModelDb.Card<GreveDuFeu>()
+        ModelDb.Card<DefendParrain>(),
+        ModelDb.Card<DefendParrain>(),
+        ModelDb.Card<Ideation>(),
+        ModelDb.Card<Paint>()
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>
     [
-        ModelDb.Relic<BurningBlood>()
+        ModelDb.Relic<FormulaJournal>()
     ];
 
     public override CardPoolModel CardPool => ModelDb.CardPool<ParrainProjCardPool>();

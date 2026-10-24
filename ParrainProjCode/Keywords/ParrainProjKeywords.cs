@@ -11,6 +11,7 @@ public class ParrainProjKeywords
     /// used to recognise Field cards. Loc key PARRAINPROJ-STAY_ON_FIELD in card_keywords.json.
     /// </summary>
     [CustomEnum("STAY_ON_FIELD")]
-    [KeywordProperties(AutoKeywordPosition.After)]
+    // None: each Field card writes [gold]Stay on Field[/gold] itself, right before its "In the Field" line.
+    [KeywordProperties(AutoKeywordPosition.None)]
     public static CardKeyword StayOnField;
 }
