@@ -13,7 +13,7 @@ public class Revers() : ParrainProjCard(2,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(12M, ValueProp.Move),
+        new DamageVar(16M, ValueProp.Move),
         new CardsVar(1)
     ];
 
@@ -31,5 +31,5 @@ public class Revers() : ParrainProjCard(2,
             await CommonActions.ApplySelf<ReversPower>(choiceContext, this, DynamicVars.Cards.IntValue);
     }
 
-    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4M);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(6M);
 }

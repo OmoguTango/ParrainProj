@@ -9,13 +9,16 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Ideation() : ParrainProjCard(1,
     CardType.Skill, CardRarity.Basic,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int SillageThreshold = 2;
     private const int SillageGain = 2;
 
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) > SillageThreshold ? SillageGlow.Primary : SillageGlow.Secondary;
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(8M, ValueProp.Move)
+        new BlockVar(9M, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

@@ -14,7 +14,7 @@ public class Saute() : ParrainProjCard(1,
     private const int SillageGain = 2;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(7M, ValueProp.Move),
+        new DamageVar(8M, ValueProp.Move),
         new CardsVar(1)
     ];
 

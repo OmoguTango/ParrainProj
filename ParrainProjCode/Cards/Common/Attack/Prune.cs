@@ -9,9 +9,12 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Prune() : ParrainProjCard(1,
     CardType.Attack, CardRarity.Common,
-    TargetType.AnyEnemy)
+    TargetType.AnyEnemy), ISillageGlowCard
 {
     private const int SillageTarget = 2;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) == SillageTarget ? SillageGlow.Primary : SillageGlow.Secondary;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(10M, ValueProp.Move)

@@ -10,9 +10,12 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Overturn() : ParrainProjCard(1,
     CardType.Skill, CardRarity.Rare,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int SillageThreshold = 3;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) < SillageThreshold ? SillageGlow.Primary : SillageGlow.None;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CardsVar(3)

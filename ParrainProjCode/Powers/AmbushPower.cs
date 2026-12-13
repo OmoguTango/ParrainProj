@@ -33,7 +33,7 @@ public class AmbushPower : ParrainProjPower
     protected override object InitInternalData() => new Data();
 
     // Vanilla DoubleDamagePower checks; PenNib's Play-pile check so the doubled damage also previews in hand.
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (dealer != Owner || !props.IsPoweredAttack() || cardSource == null || cardSource.Type != CardType.Attack)
             return 1m;

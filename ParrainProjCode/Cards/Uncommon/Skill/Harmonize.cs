@@ -9,9 +9,12 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Harmonize() : ParrainProjCard(0,
     CardType.Skill, CardRarity.Uncommon,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int SillageTarget = 3;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) == SillageTarget ? SillageGlow.Primary : SillageGlow.Secondary;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromCard<Fouette>(),

@@ -43,7 +43,7 @@ public class FlambePower : ParrainProjPower
         {
             Flash();
             // Vanilla BlackHolePower: hook has no choice context.
-            await CreatureCmd.Damage(new BlockingPlayerChoiceContext(), CombatState.HittableEnemies, Amount, ValueProp.Unpowered, Owner, null);
+            await CreatureCmd.Damage(new BlockingPlayerChoiceContext(), CombatState.HittableEnemies, Amount, ValueProp.Unpowered, Owner, null, null);
         }
         data.triggerCount += triggers;
         InvokeDisplayAmountChanged();

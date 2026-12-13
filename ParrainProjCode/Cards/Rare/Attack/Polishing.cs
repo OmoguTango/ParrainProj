@@ -10,9 +10,12 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Polishing() : ParrainProjCard(1,
     CardType.Attack, CardRarity.Rare,
-    TargetType.AnyEnemy)
+    TargetType.AnyEnemy), ISillageGlowCard
 {
     private const int SillageThreshold = 2;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) > SillageThreshold ? SillageGlow.Primary : SillageGlow.None;
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

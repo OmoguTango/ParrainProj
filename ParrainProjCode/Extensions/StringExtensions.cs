@@ -73,4 +73,9 @@ public static class StringExtensions
     {
         return Path.Join(MainFile.ResPath, "images", "sillage", path);
     }
+
+    public static string ScenePath(this string path)
+    {
+        return Path.Join(MainFile.ResPath, "scenes", path);
+    }
 }

@@ -78,10 +78,12 @@ public abstract class ParrainProjFieldCard(int cost, CardType type, CardRarity r
 
     // Only a Discard result becomes the Field, so Exhaust, dupes and hooks that change the result pile (they run
     // after this) win, and so does anything that moves the card out of Play mid-play.
-    protected sealed override PileType GetResultPileTypeForCardPlay()
+    protected sealed override CardLocation GetResultLocationForCardPlay()
     {
-        PileType pileType = base.GetResultPileTypeForCardPlay();
-        return pileType != PileType.Discard ? pileType : FieldPile.FieldType;
+        CardLocation location = base.GetResultLocationForCardPlay();
+        return location.pileType != PileType.Discard
+            ? location
+            : new CardLocation(location.player, FieldPile.FieldType, location.position);
     }
 
     public sealed override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)

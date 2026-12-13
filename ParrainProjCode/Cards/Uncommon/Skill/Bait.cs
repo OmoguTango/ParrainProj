@@ -9,11 +9,14 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Bait() : ParrainProjCard(0,
     CardType.Skill, CardRarity.Uncommon,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int SillageRequired = 5;
     private const int SillageCost = 3;
     private const int FeintCount = 3;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) == SillageRequired ? SillageGlow.Primary : SillageGlow.None;
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

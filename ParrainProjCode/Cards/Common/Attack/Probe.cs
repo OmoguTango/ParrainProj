@@ -13,7 +13,7 @@ public class Probe() : ParrainProjCard(1,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(6M, ValueProp.Move),
+        new DamageVar(8M, ValueProp.Move),
         new CardsVar(1)
     ];
 

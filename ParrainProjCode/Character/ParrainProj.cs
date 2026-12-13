@@ -17,9 +17,13 @@ public class ParrainProj : PlaceholderCharacterModel
 
     public static readonly Color Color = new("ffffff");
 
+    /// <summary>The character's theme colour (R 84, G 78, B 167); the energy icons in images/charui are tinted to match.</summary>
+    public static readonly Color ThemeColor = Godot.Color.Color8(84, 78, 167);
+
     public override Color NameColor => Color;
-    public override CharacterGender Gender => CharacterGender.Neutral;
-    public override int StartingHp => 70;
+    public override Color MapDrawingColor => ThemeColor;
+    public override CharacterGender Gender => CharacterGender.Masculine;
+    public override int StartingHp => 75;
 
     public override IEnumerable<CardModel> StartingDeck =>
     [
@@ -62,4 +66,8 @@ public class ParrainProj : PlaceholderCharacterModel
     public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
     public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();
+
+    // Full-screen art behind the character on the select screen; the scene's TextureRect covers the screen, keeping
+    // the image's aspect ratio and cropping the top and bottom on wide screens.
+    public override string CustomCharacterSelectBg => "char_select_bg.tscn".ScenePath();
 }

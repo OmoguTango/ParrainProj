@@ -11,10 +11,13 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Secrete() : ParrainProjCard(2,
     CardType.Skill, CardRarity.Uncommon,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int ExhaustCount = 3;
     private const int SillageThreshold = 3;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) < SillageThreshold ? SillageGlow.Primary : SillageGlow.None;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromKeyword(CardKeyword.Exhaust),

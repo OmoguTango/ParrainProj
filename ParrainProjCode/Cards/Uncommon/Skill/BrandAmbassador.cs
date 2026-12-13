@@ -8,9 +8,12 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class BrandAmbassador() : ParrainProjCard(2,
     CardType.Skill, CardRarity.Uncommon,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int SillageThreshold = 4;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) > SillageThreshold ? SillageGlow.Primary : SillageGlow.None;
 
     // CalculationBase (12) + CalculationExtra (6) when Sillage is above the threshold.
     protected override IEnumerable<DynamicVar> CanonicalVars => [

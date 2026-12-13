@@ -10,9 +10,12 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Bouquet() : ParrainProjCard(1,
     CardType.Skill, CardRarity.Common,
-    TargetType.AllEnemies)
+    TargetType.AllEnemies), ISillageGlowCard
 {
     private const int SillageTarget = 1;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) == SillageTarget ? SillageGlow.Primary : SillageGlow.Secondary;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new PowerVar<WeakPower>(2M)

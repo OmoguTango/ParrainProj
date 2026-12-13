@@ -11,9 +11,12 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class ServiteursDeLaLumiere() : ParrainProjCard(3,
     CardType.Attack, CardRarity.Uncommon,
-    TargetType.AnyEnemy)
+    TargetType.AnyEnemy), ISillageGlowCard
 {
     private const int SillageThreshold = 3;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) > SillageThreshold ? SillageGlow.Primary : SillageGlow.None;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(25M, ValueProp.Move),

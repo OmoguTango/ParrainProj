@@ -11,9 +11,12 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Feint() : ParrainProjCard(1,
     CardType.Skill, CardRarity.Token,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int SillageThreshold = 3;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) > SillageThreshold ? SillageGlow.Primary : SillageGlow.Secondary;
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
 

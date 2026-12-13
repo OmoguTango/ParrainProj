@@ -12,9 +12,12 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class GrandAllegro() : ParrainProjCard(1,
     CardType.Attack, CardRarity.Uncommon,
-    TargetType.AnyEnemy)
+    TargetType.AnyEnemy), ISillageGlowCard
 {
     private const int SillageTarget = 4;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) == SillageTarget ? SillageGlow.Primary : SillageGlow.None;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(6M, ValueProp.Move),

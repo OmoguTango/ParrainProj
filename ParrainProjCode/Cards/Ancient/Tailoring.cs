@@ -11,11 +11,14 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Tailoring() : ParrainProjCard(0,
     CardType.Skill, CardRarity.Ancient,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int SillageThreshold = 3;
     private const int SillageLoss = 3;
     private const int SillageGain = 2;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) > SillageThreshold ? SillageGlow.Primary : SillageGlow.Secondary;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(10M, ValueProp.Move),

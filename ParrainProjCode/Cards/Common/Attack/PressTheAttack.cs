@@ -19,7 +19,7 @@ public class PressTheAttack() : ParrainProjFieldCard(1,
     protected override int FieldDuration => DynamicVars[TurnsKey].IntValue;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(6M, ValueProp.Move),
+        new DamageVar(8M, ValueProp.Move),
         // Damage to all enemies at the start of each of your turns while this is in the Field.
         new DynamicVar(FieldDamageKey, 3M),
         // Turns it stays in the Field.
@@ -34,7 +34,7 @@ public class PressTheAttack() : ParrainProjFieldCard(1,
     {
         ShowGlow();
         await CreatureCmd.Damage(choiceContext, CombatState.HittableEnemies, DynamicVars[FieldDamageKey].BaseValue,
-            ValueProp.Unpowered, Owner.Creature, this);
+            ValueProp.Unpowered, Owner.Creature, this, null);
     }
 
     protected override void OnUpgrade()

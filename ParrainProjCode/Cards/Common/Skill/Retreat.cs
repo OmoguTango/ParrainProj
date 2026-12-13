@@ -13,7 +13,7 @@ public class Retreat() : ParrainProjCard(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(8M, ValueProp.Move),
+        new BlockVar(6M, ValueProp.Move),
         new PowerVar<RetreatPower>(1)
     ];
 

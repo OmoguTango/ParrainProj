@@ -8,10 +8,13 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class CoffeeTime() : ParrainProjCard(3,
     CardType.Skill, CardRarity.Rare,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int CostReduction = 1;
     private const int SillageTarget = 3;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) == SillageTarget ? SillageGlow.Primary : SillageGlow.None;
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

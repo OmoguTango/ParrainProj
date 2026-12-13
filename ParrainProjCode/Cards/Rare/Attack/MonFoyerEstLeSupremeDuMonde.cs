@@ -9,10 +9,13 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class MonFoyerEstLeSupremeDuMonde() : ParrainProjCard(2,
     CardType.Attack, CardRarity.Rare,
-    TargetType.AnyEnemy)
+    TargetType.AnyEnemy), ISillageGlowCard
 {
     private const int HitCount = 6;
     private const int SillageTarget = 6;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) == SillageTarget ? SillageGlow.Primary : SillageGlow.Secondary;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(3M, ValueProp.Move)

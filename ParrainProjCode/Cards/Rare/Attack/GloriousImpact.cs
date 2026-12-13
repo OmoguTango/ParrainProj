@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
-public class Glory() : ParrainProjFieldCard(1,
+public class GloriousImpact(): ParrainProjFieldCard(1,
     CardType.Attack, CardRarity.Rare,
     TargetType.AnyEnemy)
 {

@@ -14,7 +14,7 @@ public class ExquisiteLeatherwork() : ParrainProjCard(1,
     private const int SillageLoss = 2;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(9M, ValueProp.Move)
+        new BlockVar(8M, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
@@ -23,5 +23,5 @@ public class ExquisiteLeatherwork() : ParrainProjCard(1,
         await SillagePower.SetValue(choiceContext, Owner.Creature, this, SillagePower.GetValue(Owner.Creature) - SillageLoss);
     }
 
-    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3M);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2M);
 }

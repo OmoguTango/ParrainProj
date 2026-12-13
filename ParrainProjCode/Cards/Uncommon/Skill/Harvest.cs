@@ -9,9 +9,12 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Harvest() : ParrainProjCard(0,
     CardType.Skill, CardRarity.Uncommon,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int SillageTarget = 4;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) < SillageTarget ? SillageGlow.Primary : SillageGlow.None;
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

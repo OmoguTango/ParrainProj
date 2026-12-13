@@ -10,10 +10,13 @@ namespace ParrainProj.ParrainProjCode.Cards;
 
 public class Feast() : ParrainProjCard(3,
     CardType.Skill, CardRarity.Rare,
-    TargetType.Self)
+    TargetType.Self), ISillageGlowCard
 {
     private const int SillageTarget = 5;
     private const int RetainTurns = 1;
+
+    public SillageGlow CurrentSillageGlow =>
+        SillagePower.GetValue(Owner.Creature) == SillageTarget ? SillageGlow.Primary : SillageGlow.Secondary;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new EnergyVar(3)

@@ -68,7 +68,7 @@ public class FieldPile : CustomPile
         return nCard;
     }
 
-    public override bool CustomTween(Tween tween, CardModel card, NCard cardNode, CardPile oldPile)
+    public override bool CustomTween(Tween tween, CardModel card, NCard cardNode, CardPile? oldPile)
     {
         if (cardNode == null) return false;
         _nCards[card] = cardNode;

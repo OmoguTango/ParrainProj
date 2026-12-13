@@ -29,7 +29,7 @@ public class GreveDuFeu() : ParrainProjFieldCard(0,
         ShowGlow();
 
         // CommonActions.CardAttack doesn't support a TargetType.Self card, so the attack is built directly.
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this).TargetingRandomOpponents(CombatState)
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, null).TargetingRandomOpponents(CombatState)
             .WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
         await CommonActions.CardBlock(this, cardPlay);
         await CardCmd.Exhaust(choiceContext, cardPlay.Card);

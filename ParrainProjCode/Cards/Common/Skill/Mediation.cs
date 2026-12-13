@@ -21,7 +21,7 @@ public class Mediation() : ParrainProjFieldCard(1,
     protected override int FieldDuration => PlaysToLeaveField;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(12M, ValueProp.Move)
+        new BlockVar(10M, ValueProp.Move)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Dazed>()];
@@ -40,5 +40,5 @@ public class Mediation() : ParrainProjFieldCard(1,
         CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Draw, Owner, CardPilePosition.Random));
     }
 
-    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3M);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2M);
 }
