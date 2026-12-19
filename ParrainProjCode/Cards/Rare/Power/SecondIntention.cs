@@ -1,6 +1,7 @@
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using ParrainProj.ParrainProjCode.Powers;
 
@@ -11,11 +12,17 @@ public class SecondIntention() : ParrainProjCard(2,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<SecondIntentionPower>(2)
+        new CardsVar(2)
     ];
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
-        => await CommonActions.ApplySelf<SecondIntentionPower>(choiceContext, this);
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Debordement>()];
 
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+    // A power can't see its source card's upgrade, so the upgraded card applies its own power (same as Harvesting).
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
+    {
+        if (IsUpgraded)
+            await CommonActions.ApplySelf<SecondIntentionPowerEnhanced>(choiceContext, this, DynamicVars.Cards.IntValue);
+        else
+            await CommonActions.ApplySelf<SecondIntentionPower>(choiceContext, this, DynamicVars.Cards.IntValue);
+    }
 }

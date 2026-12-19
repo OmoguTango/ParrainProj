@@ -20,11 +20,17 @@ public class FieldPile : CustomPile
 
     private readonly Dictionary<CardModel, NCard> _nCards = new();
 
+    // Nodes of cards that just left the Field. The game raises CardRemoved before it asks the old pile for the card's
+    // node (CardPileCmd.Add -> NCard.FindOnTable -> GetNCard), so the node is kept here until that lookup claims it.
+    // Without this the lookup finds nothing, the game animates a fresh copy, and the original stays on screen.
+    private readonly Dictionary<CardModel, NCard> _leavingNCards = new();
+
     public FieldPile() : base(FieldType)
     {
         CardRemoved += card =>
         {
-            _nCards.Remove(card);
+            if (_nCards.Remove(card, out NCard? nCard))
+                _leavingNCards[card] = nCard;
             RepositionAll();
         };
         CardAdded += _ => RepositionAll();
@@ -64,13 +70,18 @@ public class FieldPile : CustomPile
 
     public override NCard? GetNCard(CardModel card)
     {
-        _nCards.TryGetValue(card, out var nCard);
-        return nCard;
+        if (_nCards.TryGetValue(card, out var nCard))
+            return nCard;
+        // A card that just left: hand its node over once, so the game animates it out of the Field.
+        if (_leavingNCards.Remove(card, out nCard) && GodotObject.IsInstanceValid(nCard))
+            return nCard;
+        return null;
     }
 
     public override bool CustomTween(Tween tween, CardModel card, NCard cardNode, CardPile? oldPile)
     {
         if (cardNode == null) return false;
+        _leavingNCards.Remove(card);
         _nCards[card] = cardNode;
         Vector2 targetPos = GetTargetPosition(card, cardNode.GetViewportRect().Size);
         tween.SetParallel(true);

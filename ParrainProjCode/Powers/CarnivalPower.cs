@@ -9,7 +9,7 @@ using ParrainProj.ParrainProjCode.Cards;
 namespace ParrainProj.ParrainProjCode.Powers;
 
 /// <summary>
-/// At the start of the owner's turn, add Amount Fouettés to their hand if Sillage is even (2/4/6),
+/// At the start of the owner's turn, add Amount Fouettés to their hand if Sillage is odd (1/3/5),
 /// otherwise Amount Esquives.
 /// </summary>
 public class CarnivalPower : ParrainProjPower
@@ -32,12 +32,12 @@ public class CarnivalPower : ParrainProjPower
 
         Flash();
 
-        // Sillage runs 1-6, so even means 2, 4 or 6.
-        bool even = SillagePower.GetValue(Owner) % 2 == 0;
+        // Sillage runs 1-6, so odd means 1, 3 or 5.
+        bool odd = SillagePower.GetValue(Owner) % 2 == 1;
         List<CardModel> cards = [];
         for (int i = 0; i < Amount; i++)
         {
-            CardModel card = even
+            CardModel card = odd
                 ? CombatState.CreateCard<Fouette>(player)
                 : CombatState.CreateCard<Esquive>(player);
             if (AddsUpgradedCards)

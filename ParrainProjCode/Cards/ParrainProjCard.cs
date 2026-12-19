@@ -11,6 +11,11 @@ namespace ParrainProj.ParrainProjCode.Cards;
 public abstract class ParrainProjCard(int cost, CardType type, CardRarity rarity, TargetType target) :
     CustomCardModel(cost, type, rarity, target)
 {
+    // Token cards share the character pool here (vanilla keeps them in TokenCardPool), so keep them out of random
+    // combat generation such as the Skill and Attack Potions. CardFactory.FilterForCombat still drops Basic, Ancient
+    // and Event cards on its own.
+    public override bool CanBeGeneratedInCombat => Rarity != CardRarity.Token;
+
     //Image size:
     //Normal art: 1000x760 (Using 500x380 should also work, it will simply be scaled.)
     //Full art: 606x852

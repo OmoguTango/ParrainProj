@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
-public class TakeOff() : ParrainProjFieldCard(3,
+public class TakeOff() : ParrainProjFieldCard(2,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy)
 {
@@ -19,7 +19,7 @@ public class TakeOff() : ParrainProjFieldCard(3,
     protected override int FieldDuration => TurnsInField;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(12M, ValueProp.Move),
+        new DamageVar(10M, ValueProp.Move),
         // Cards drawn for every PlaysPerDraw cards played while this is in the Field.
         new CardsVar(1)
     ];

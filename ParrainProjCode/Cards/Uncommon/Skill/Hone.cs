@@ -15,7 +15,7 @@ public class Hone() : ParrainProjCard(1,
     private decimal _extraBlockFromHone;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(6M, ValueProp.Move),
+        new BlockVar(5M, ValueProp.Move),
         // Block added to this card each time its power fires.
         new PowerVar<HonePower>(3)
     ];
@@ -53,5 +53,5 @@ public class Hone() : ParrainProjCard(1,
         DynamicVars.Block.BaseValue += ExtraBlockFromHone;
     }
 
-    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3M);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2M);
 }

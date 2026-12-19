@@ -9,8 +9,8 @@ using ParrainProj.ParrainProjCode.Cards;
 namespace ParrainProj.ParrainProjCode.Powers;
 
 /// <summary>
-/// Every AttacksNeeded Attacks the owner plays, add Amount Essential Oil Mists to their hand.
-/// The icon shows the Attacks left until the next Mist (vanilla AutomationPower pattern). Instanced: one per card played.
+/// Every AttacksNeeded Attacks the owner plays, add Amount Composings to their hand.
+/// The icon shows the Attacks left until the next Composing (vanilla AutomationPower pattern). Instanced: one per card played.
 /// </summary>
 public class HarvestingPower : ParrainProjPower
 {
@@ -32,7 +32,7 @@ public class HarvestingPower : ParrainProjPower
     /// <summary>Whether the added cards are upgraded; see <see cref="HarvestingPowerEnhanced"/>.</summary>
     protected virtual bool AddsUpgradedCards => false;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<EssentialOilMist>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Composing>()];
 
     protected override object InitInternalData() => new Data();
 
@@ -54,7 +54,7 @@ public class HarvestingPower : ParrainProjPower
         List<CardModel> cards = [];
         for (int i = 0; i < Amount; i++)
         {
-            CardModel card = CombatState.CreateCard<EssentialOilMist>(Owner.Player);
+            CardModel card = CombatState.CreateCard<Composing>(Owner.Player);
             if (AddsUpgradedCards)
                 CardCmd.Upgrade(card);
             cards.Add(card);

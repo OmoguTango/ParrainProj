@@ -13,7 +13,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace ParrainProj.ParrainProjCode.Powers;
 
 /// <summary>
-/// The first Amount Attacks the owner plays each turn deal double damage.
+/// The first Amount Attacks the owner plays each turn deal double damage (triple for <see cref="AmbushPowerEnhanced"/>).
 /// Whenever the owner plays a card, they lose Amount Dexterity this turn.
 /// </summary>
 public class AmbushPower : ParrainProjPower
@@ -45,8 +45,11 @@ public class AmbushPower : ParrainProjPower
         // While the attack is resolving its own play is already counted; in hand it isn't yet.
         bool resolving = cardSource.Pile?.Type == PileType.Play;
         int position = resolving ? attacksThisTurn : attacksThisTurn + 1;
-        return position <= Amount ? 2m : 1m;
+        return position <= Amount ? DamageMultiplier : 1m;
     }
+
+    /// <summary>2 here; <see cref="AmbushPowerEnhanced"/> (upgraded Ambush) makes it 3.</summary>
+    protected virtual decimal DamageMultiplier => 2m;
 
     public override Task BeforeCardPlayed(CardPlay cardPlay)
     {

@@ -18,8 +18,12 @@ public class Ambush() : ParrainProjCard(2,
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<DexterityPower>()];
 
+    // A power can't see its source card's upgrade, so the upgraded card applies its own power (same as Second Intention).
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
-        => await CommonActions.ApplySelf<AmbushPower>(choiceContext, this);
-
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+    {
+        if (IsUpgraded)
+            await CommonActions.ApplySelf<AmbushPowerEnhanced>(choiceContext, this, DynamicVars["AmbushPower"].IntValue);
+        else
+            await CommonActions.ApplySelf<AmbushPower>(choiceContext, this);
+    }
 }

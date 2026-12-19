@@ -15,7 +15,7 @@ public class ChampagneGala() : ParrainProjCard(1,
     private const int SillageGain = 5;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(5M, ValueProp.Move)
+        new DamageVar(4M, ValueProp.Move)
     ];
 
     // RandomEnemy re-rolls the target per hit (same as Stonesetting).

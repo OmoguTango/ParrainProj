@@ -15,7 +15,7 @@ public class Harvesting() : ParrainProjCard(1,
         new CardsVar(1)
     ];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<EssentialOilMist>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Composing>()];
 
     // A power can't see its source card's upgrade, so the upgraded card applies its own power.
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

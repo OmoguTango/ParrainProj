@@ -12,7 +12,7 @@ public class PoisedToAct() : ParrainProjCard(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<PoisedToActPower>(3)
+        new PowerVar<PoisedToActPower>(2)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [EnergyHoverTip, HoverTipFactory.FromCard<Feint>()];

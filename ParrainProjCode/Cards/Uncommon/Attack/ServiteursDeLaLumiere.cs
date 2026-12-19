@@ -19,8 +19,8 @@ public class ServiteursDeLaLumiere() : ParrainProjCard(3,
         SillagePower.GetValue(Owner.Creature) > SillageThreshold ? SillageGlow.Primary : SillageGlow.None;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(25M, ValueProp.Move),
-        new PowerVar<VulnerablePower>(2M)
+        new DamageVar(30M, ValueProp.Move),
+        new PowerVar<VulnerablePower>(3M)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VulnerablePower>()];
@@ -36,7 +36,7 @@ public class ServiteursDeLaLumiere() : ParrainProjCard(3,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(5M);
-        DynamicVars.Vulnerable.UpgradeValueBy(1M);
+        DynamicVars.Damage.UpgradeValueBy(6M);
+        DynamicVars.Vulnerable.UpgradeValueBy(2M);
     }
 }

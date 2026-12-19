@@ -17,7 +17,7 @@ public class Chasse() : ParrainProjCard(1,
     private const int FeintsAdded = 1;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(9M, ValueProp.Move)
+        new DamageVar(7M, ValueProp.Move)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Feint>()];

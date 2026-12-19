@@ -13,7 +13,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// <summary>The first time each turn the owner pays CostThreshold or more energy for a card, add Amount Feints to their hand.</summary>
 public class DeceptionPower : ParrainProjPower
 {
-    private const int CostThreshold = 3;
+    private const int CostThreshold = 2;
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
