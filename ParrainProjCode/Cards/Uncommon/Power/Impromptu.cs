@@ -14,7 +14,7 @@ public class Impromptu() : ParrainProjCard(2,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<ImpromptuPower>(6M)
+        new PowerVar<ImpromptuPower>(4M)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<SillagePower>()];
@@ -22,5 +22,5 @@ public class Impromptu() : ParrainProjCard(2,
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
         => await CommonActions.ApplySelf<ImpromptuPower>(choiceContext, this);
 
-    protected override void OnUpgrade() => DynamicVars[nameof(ImpromptuPower)].UpgradeValueBy(3M);
+    protected override void OnUpgrade() => DynamicVars[nameof(ImpromptuPower)].UpgradeValueBy(2M);
 }

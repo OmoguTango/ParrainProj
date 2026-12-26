@@ -14,7 +14,7 @@ public class Flambe() : ParrainProjCard(2,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<FlambePower>(13)
+        new PowerVar<FlambePower>(15)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [EnergyHoverTip];

@@ -4,13 +4,13 @@
   "PARRAIN-PARRAIN_PROJ.banter.dead.endTurnPing": "...",
   "PARRAIN-PARRAIN_PROJ.cardsModifierDescription": "__ cards will now appear in rewards and shops.",
   "PARRAIN-PARRAIN_PROJ.cardsModifierTitle": "__ Cards",
-  "PARRAIN-PARRAIN_PROJ.description": "Character Selection\nScreen Description",
+  "PARRAIN-PARRAIN_PROJ.description": "来自污秽异界的地区领袖。\n精通当地体术，随身携带的卡牌似乎有特殊效果。",
   "PARRAIN-PARRAIN_PROJ.eventDeathPrevention": "Co-op survival line",
   "PARRAIN-PARRAIN_PROJ.goldMonologue": "Line spoken when obtaining a large amount of gold",
-  "PARRAIN-PARRAIN_PROJ.possessiveAdjective": "his/her/its",
-  "PARRAIN-PARRAIN_PROJ.pronounObject": "him/her/it",
-  "PARRAIN-PARRAIN_PROJ.pronounPossessive": "his/hers/its",
-  "PARRAIN-PARRAIN_PROJ.pronounSubject": "he/she/it",
+  "PARRAIN-PARRAIN_PROJ.possessiveAdjective": "他的",
+  "PARRAIN-PARRAIN_PROJ.pronounObject": "他",
+  "PARRAIN-PARRAIN_PROJ.pronounPossessive": "他的",
+  "PARRAIN-PARRAIN_PROJ.pronounSubject": "他",
   "PARRAIN-PARRAIN_PROJ.title": "Parrain",
   "PARRAIN-PARRAIN_PROJ.titleObject": "Parrain"
 }

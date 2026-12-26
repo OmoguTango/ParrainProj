@@ -12,6 +12,10 @@ public class StrikeParrain() : ParrainProjCard(1,
     CardType.Attack, CardRarity.Basic,
     TargetType.AnyEnemy)
 {
+    // Vanilla StrikeIronclad: the Strike tag makes this a basic Strike for IsBasicStrikeOrDefend (Pandora's Box) and
+    // for "Strike" cards such as Perfected Strike.
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(6M, ValueProp.Move)
     ];

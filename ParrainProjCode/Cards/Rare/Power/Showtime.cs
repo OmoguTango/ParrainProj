@@ -14,7 +14,7 @@ public class Showtime() : ParrainProjCard(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<ShowtimePower>(7)
+        new PowerVar<ShowtimePower>(5)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<SillagePower>(), HoverTipFactory.Static(StaticHoverTip.Block)];
@@ -22,5 +22,5 @@ public class Showtime() : ParrainProjCard(1,
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
         => await CommonActions.ApplySelf<ShowtimePower>(choiceContext, this);
 
-    protected override void OnUpgrade() => DynamicVars[nameof(ShowtimePower)].UpgradeValueBy(3M);
+    protected override void OnUpgrade() => DynamicVars[nameof(ShowtimePower)].UpgradeValueBy(2M);
 }

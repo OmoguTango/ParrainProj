@@ -14,7 +14,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 [CustomID("PARRAIN-FLAMBE_POWER")]
 public class FlambePower : ParrainProjPower
 {
-    private const int EnergyNeeded = 9;
+    private const int EnergyNeeded = 3;
 
     private class Data
     {

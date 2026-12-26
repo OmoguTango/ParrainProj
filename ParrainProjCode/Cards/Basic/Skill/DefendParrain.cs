@@ -12,6 +12,9 @@ public class DefendParrain() : ParrainProjCard(1,
     CardType.Skill, CardRarity.Basic,
     TargetType.Self)
 {
+    // Vanilla DefendIronclad: the Defend tag makes this a basic Defend for IsBasicStrikeOrDefend (Pandora's Box).
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(5M, ValueProp.Move)
     ];

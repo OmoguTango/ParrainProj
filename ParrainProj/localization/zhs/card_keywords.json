@@ -1,3 +1,4 @@
 {
-  
+  "PARRAINPROJ-STAY_ON_FIELD.description": "打出后，这张牌会保留在场上，而不是弃牌堆。场上已满时无法打出。",
+  "PARRAINPROJ-STAY_ON_FIELD.title": "保留在场"
 }

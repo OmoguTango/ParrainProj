@@ -1,3 +1,5 @@
 {
-  
+  "PARRAIN-FIELD_PILE.title": "场上",
+  "PARRAIN-FIELD_PILE.description": "[gold]保留在场[/gold]的牌在离开前会停留在这里。点击查看。",
+  "PARRAIN-FIELD_PILE.empty": "我的场上空无一物。"
 }
