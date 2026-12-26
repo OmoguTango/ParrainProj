@@ -55,6 +55,7 @@
         <None Condition="Exists('Directory.Build.props')" Include="Directory.Build.props"/>
         <None Include=".gitignore"/>
         <None Include="ParrainProj.json"/>
+        <None Include="README.md"/>
         <None Include="project.godot"/>
         <None Include="ParrainProj/**"/>
     </ItemGroup>
