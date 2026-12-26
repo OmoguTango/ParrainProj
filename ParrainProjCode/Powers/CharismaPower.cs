@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -8,10 +9,11 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace ParrainProj.ParrainProjCode.Powers;
 
-/// <summary>At the end of the owner's turn, if Sillage is 3 or 6, gain Amount Strength and Amount Dexterity.</summary>
+/// <summary>At the end of the owner's turn, if Sillage is 1 or 6, gain Amount Strength and Amount Dexterity.</summary>
+[CustomID("PARRAIN-CHARISMA_POWER")]
 public class CharismaPower : ParrainProjPower
 {
-    private const int SillageTriggerLow = 3;
+    private const int SillageTriggerLow = 1;
     private const int SillageTriggerHigh = 6;
 
     public override PowerType Type => PowerType.Buff;

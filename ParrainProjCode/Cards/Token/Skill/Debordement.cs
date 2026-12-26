@@ -1,10 +1,12 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-DEBORDEMENT")]
 public class Debordement() : ParrainProjCard(0,
     CardType.Skill, CardRarity.Token,
     TargetType.Self)

@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -9,6 +10,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-DESIGNATE")]
 public class Designate() : ParrainProjFieldCard(2,
     CardType.Skill, CardRarity.Common,
     TargetType.AnyEnemy)

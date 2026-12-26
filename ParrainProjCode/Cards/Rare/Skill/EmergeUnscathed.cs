@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -6,6 +7,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-EMERGE_UNSCATHED")]
 public class EmergeUnscathed() : ParrainProjCard(3,
     CardType.Skill, CardRarity.Rare,
     TargetType.Self)

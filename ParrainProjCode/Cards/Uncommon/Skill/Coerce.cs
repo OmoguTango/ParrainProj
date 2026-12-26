@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -8,6 +9,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-COERCE")]
 public class Coerce() : ParrainProjFieldCard(1,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.AnyEnemy)

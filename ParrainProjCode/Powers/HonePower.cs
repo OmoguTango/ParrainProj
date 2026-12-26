@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -11,6 +12,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// the rest of combat, then this power is removed. The icon shows the energy left (countdown carries over between
 /// turns). Instanced: one per card played, each tied to its own Hone.
 /// </summary>
+[CustomID("PARRAIN-HONE_POWER")]
 public class HonePower : ParrainProjPower
 {
     private const int EnergyNeeded = 3;

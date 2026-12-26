@@ -1,13 +1,16 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using ParrainProj.ParrainProjCode.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-HARVEST")]
 public class Harvest() : ParrainProjCard(0,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self), ISillageGlowCard
@@ -25,6 +28,8 @@ public class Harvest() : ParrainProjCard(0,
         new BlockVar(5M, ValueProp.Move),
         new BlockVar(ExtraBlockKey, 3M, ValueProp.Move)
     ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<SillagePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {

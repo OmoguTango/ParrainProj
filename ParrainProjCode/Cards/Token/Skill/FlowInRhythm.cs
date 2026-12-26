@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -8,6 +9,7 @@ using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-FLOW_IN_RHYTHM")]
 public class FlowInRhythm() : ParrainProjCard(0,
     CardType.Skill, CardRarity.Token,
     TargetType.Self), ISillageGlowCard
@@ -25,6 +27,7 @@ public class FlowInRhythm() : ParrainProjCard(0,
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromPower<SillagePower>(),
         HoverTipFactory.FromPower<StrengthPower>(),
         HoverTipFactory.FromPower<DexterityPower>()
     ];

@@ -1,6 +1,8 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +14,7 @@ using ParrainProj.ParrainProjCode.Nodes;
 namespace ParrainProj.ParrainProjCode.Powers;
 
 /// <summary>Value-tracking counter power; the bar visual itself lives in NSillageBar.</summary>
+[CustomID("PARRAIN-SILLAGE_POWER")]
 public class SillagePower : ParrainProjPower
 {
     public const int MinValue = 1;
@@ -49,8 +52,11 @@ public class SillagePower : ParrainProjPower
 
     private void PushValueToBar() => WithBar(bar => bar.SetValue(Amount));
 
-    private static void WithBar(Action<NSillageBar> action)
+    // The bar sits on the local player's combat UI, so only the local player's own Sillage may drive it.
+    // In multiplayer a teammate's SillagePower would otherwise write to (or fade) this screen's bar.
+    private void WithBar(Action<NSillageBar> action)
     {
+        if (!LocalContext.IsMe(Owner)) return;
         NCombatUi? ui = NCombatRoom.Instance?.Ui;
         if (ui != null)
             action(NSillageBar.For(ui));

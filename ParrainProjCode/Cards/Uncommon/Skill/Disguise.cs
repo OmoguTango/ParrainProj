@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -7,6 +8,7 @@ using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-DISGUISE")]
 public class Disguise() : ParrainProjCard(1,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
@@ -18,6 +20,7 @@ public class Disguise() : ParrainProjCard(1,
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromPower<SillagePower>(),
         EnergyHoverTip,
         HoverTipFactory.FromCard<Feint>(),
         HoverTipFactory.FromCard<Debordement>()

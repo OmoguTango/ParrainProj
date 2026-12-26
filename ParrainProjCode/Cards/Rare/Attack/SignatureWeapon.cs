@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -7,6 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-SIGNATURE_WEAPON")]
 public class SignatureWeapon() : ParrainProjCard(1,
     CardType.Attack, CardRarity.Rare,
     TargetType.AnyEnemy)

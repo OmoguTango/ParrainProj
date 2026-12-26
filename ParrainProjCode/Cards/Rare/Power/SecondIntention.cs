@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -7,6 +8,7 @@ using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-SECOND_INTENTION")]
 public class SecondIntention() : ParrainProjCard(2,
     CardType.Power, CardRarity.Rare,
     TargetType.Self)
@@ -15,7 +17,7 @@ public class SecondIntention() : ParrainProjCard(2,
         new CardsVar(2)
     ];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Debordement>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Debordement>(IsUpgraded)];
 
     // A power can't see its source card's upgrade, so the upgraded card applies its own power (same as Harvesting).
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

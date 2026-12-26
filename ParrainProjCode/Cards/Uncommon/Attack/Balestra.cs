@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -9,6 +10,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-BALESTRA")]
 public class Balestra() : ParrainProjCard(0,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy)
@@ -18,8 +20,8 @@ public class Balestra() : ParrainProjCard(0,
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromCard<Fouette>(),
-        HoverTipFactory.FromCard<FlowInRhythm>()
+        HoverTipFactory.FromCard<Fouette>(IsUpgraded),
+        HoverTipFactory.FromCard<FlowInRhythm>(IsUpgraded)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -16,6 +17,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// The first Amount Attacks the owner plays each turn deal double damage (triple for <see cref="AmbushPowerEnhanced"/>).
 /// Whenever the owner plays a card, they lose Amount Dexterity this turn.
 /// </summary>
+[CustomID("PARRAIN-AMBUSH_POWER")]
 public class AmbushPower : ParrainProjPower
 {
     private class Data

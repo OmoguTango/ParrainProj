@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -7,6 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-A_VAINCRE_SANS_PERIL_ON_TRIOMPHE_SANS_GLOIRE")]
 public class AVaincreSansPerilOnTriompheSansGloire() : ParrainProjCard(0,
     CardType.Attack, CardRarity.Rare,
     TargetType.AnyEnemy)

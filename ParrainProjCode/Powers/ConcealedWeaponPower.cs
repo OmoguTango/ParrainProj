@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,6 +13,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// add a copy of it to their hand, then this power is removed (silently if the hand has no Attack or Skill). The icon shows the energy left
 /// (countdown carries over between turns). Instanced: one per card played.
 /// </summary>
+[CustomID("PARRAIN-CONCEALED_WEAPON_POWER")]
 public class ConcealedWeaponPower : ParrainProjPower
 {
     private class Data

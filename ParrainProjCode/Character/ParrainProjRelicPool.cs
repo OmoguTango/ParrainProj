@@ -1,9 +1,11 @@
 ﻿using BaseLib.Abstracts;
+using BaseLib.Utils.Attributes;
 using ParrainProj.ParrainProjCode.Extensions;
 using Godot;
 
 namespace ParrainProj.ParrainProjCode.Character;
 
+[CustomID("PARRAIN-PARRAIN_PROJ_RELIC_POOL")]
 public class ParrainProjRelicPool : CustomRelicPoolModel
 {
     public override Color LabOutlineColor => ParrainProj.Color;

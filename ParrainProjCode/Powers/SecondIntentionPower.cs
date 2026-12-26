@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -11,6 +12,7 @@ using ParrainProj.ParrainProjCode.Cards;
 namespace ParrainProj.ParrainProjCode.Powers;
 
 /// <summary>The first time the owner plays an Attack during their turn, add Amount Débordements to their hand.</summary>
+[CustomID("PARRAIN-SECOND_INTENTION_POWER")]
 public class SecondIntentionPower : ParrainProjPower
 {
     public override PowerType Type => PowerType.Buff;
@@ -19,7 +21,7 @@ public class SecondIntentionPower : ParrainProjPower
     /// <summary>Whether the added Débordements are upgraded; see <see cref="SecondIntentionPowerEnhanced"/>.</summary>
     protected virtual bool AddsUpgradedCards => false;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Debordement>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Debordement>(AddsUpgradedCards)];
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

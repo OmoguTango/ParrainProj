@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -10,6 +11,7 @@ using ParrainProj.ParrainProjCode.Piles;
 namespace ParrainProj.ParrainProjCode.Powers;
 
 /// <summary>At the start of the owner's turn, if the Field holds any card, gain Amount Dexterity this turn.</summary>
+[CustomID("PARRAIN-PERCEPTIVE_POWER")]
 public class PerceptivePower : ParrainProjPower
 {
     public override PowerType Type => PowerType.Buff;

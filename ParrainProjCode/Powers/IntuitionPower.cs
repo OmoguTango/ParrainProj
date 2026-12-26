@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -10,6 +11,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// Amount = energy needed. Once the owner has spent Amount energy, play a random card from their draw pile, then this
 /// power is removed. The icon shows the energy left (countdown carries over between turns). Instanced: one per card played.
 /// </summary>
+[CustomID("PARRAIN-INTUITION_POWER")]
 public class IntuitionPower : ParrainProjPower
 {
     private class Data

@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -9,6 +10,7 @@ using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-SERVITEURS_DE_LA_LUMIERE")]
 public class ServiteursDeLaLumiere() : ParrainProjCard(3,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy), ISillageGlowCard
@@ -23,7 +25,7 @@ public class ServiteursDeLaLumiere() : ParrainProjCard(3,
         new PowerVar<VulnerablePower>(3M)
     ];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VulnerablePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<SillagePower>(), HoverTipFactory.FromPower<VulnerablePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {

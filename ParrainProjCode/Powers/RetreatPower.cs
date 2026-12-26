@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -11,6 +12,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// One-shot: once the owner has spent EnergyNeeded energy, add Amount Esquives to their hand and remove
 /// this power. The icon shows the energy left (countdown carries over between turns). Instanced: one per card played.
 /// </summary>
+[CustomID("PARRAIN-RETREAT_POWER")]
 public class RetreatPower : ParrainProjPower
 {
     private const int EnergyNeeded = 4;

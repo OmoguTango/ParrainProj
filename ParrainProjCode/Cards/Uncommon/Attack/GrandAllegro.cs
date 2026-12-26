@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -10,11 +11,12 @@ using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-GRAND_ALLEGRO")]
 public class GrandAllegro() : ParrainProjCard(1,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy), ISillageGlowCard
 {
-    private const int SillageTarget = 4;
+    private const int SillageTarget = 2;
 
     public SillageGlow CurrentSillageGlow =>
         SillagePower.GetValue(Owner.Creature) == SillageTarget ? SillageGlow.Primary : SillageGlow.None;
@@ -24,7 +26,7 @@ public class GrandAllegro() : ParrainProjCard(1,
         new CardsVar(2)
     ];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Debordement>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<SillagePower>(), HoverTipFactory.FromCard<Debordement>(IsUpgraded)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {

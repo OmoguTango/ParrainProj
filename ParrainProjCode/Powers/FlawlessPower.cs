@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -12,6 +13,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// discard pile to the hand (nothing happens if it is anywhere else), then this power is removed. The icon shows the
 /// energy left (countdown carries over between turns). Instanced: one per card played, each tied to its own Flawless.
 /// </summary>
+[CustomID("PARRAIN-FLAWLESS_POWER")]
 public class FlawlessPower : ParrainProjPower
 {
     private const int EnergyNeeded = 3;

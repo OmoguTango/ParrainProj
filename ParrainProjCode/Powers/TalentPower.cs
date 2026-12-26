@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -9,6 +10,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// Every EnergyNeeded energy the owner spends, upgrade Amount random upgradable cards in their hand.
 /// The icon shows the energy left until the next trigger (vanilla OrbitPower pattern). Instanced: one per card played.
 /// </summary>
+[CustomID("PARRAIN-TALENT_POWER")]
 public class TalentPower : ParrainProjPower
 {
     private const int EnergyNeeded = 3;

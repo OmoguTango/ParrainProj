@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -7,6 +8,7 @@ using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-AROMATHERAPY")]
 public class Aromatherapy() : ParrainProjCard(0,
     CardType.Power, CardRarity.Uncommon,
     TargetType.Self)
@@ -17,7 +19,7 @@ public class Aromatherapy() : ParrainProjCard(0,
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Innate];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<EssentialOilMist>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<EssentialOilMist>(IsUpgraded)];
 
     // A power can't see its source card's upgrade, so the upgraded card applies its own power.
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

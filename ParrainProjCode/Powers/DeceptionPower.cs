@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -11,6 +12,7 @@ using ParrainProj.ParrainProjCode.Cards;
 namespace ParrainProj.ParrainProjCode.Powers;
 
 /// <summary>The first time each turn the owner pays CostThreshold or more energy for a card, add Amount Feints to their hand.</summary>
+[CustomID("PARRAIN-DECEPTION_POWER")]
 public class DeceptionPower : ParrainProjPower
 {
     private const int CostThreshold = 2;

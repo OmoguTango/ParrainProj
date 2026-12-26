@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -10,6 +11,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// Amount = turns left. While present, the owner's Sillage can't change (no reward, unlike Showtime).
 /// Loses 1 at the end of each of the owner's turns, so Amount 2 covers the turn it was applied and the next one.
 /// </summary>
+[CustomID("PARRAIN-ADAGE_POWER")]
 public class AdagePower : ParrainProjPower
 {
     public override PowerType Type => PowerType.Debuff;

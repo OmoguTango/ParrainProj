@@ -1,12 +1,15 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using ParrainProj.ParrainProjCode.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-COMPOSING")]
 public class Composing() : ParrainProjCard(0,
     CardType.Skill, CardRarity.Token,
     TargetType.Self)
@@ -19,6 +22,8 @@ public class Composing() : ParrainProjCard(0,
     private const int CedarwoodValue = 6;
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<SillagePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {

@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -10,6 +11,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// Every EnergyNeeded energy the owner spends, deal Amount damage to all enemies.
 /// The icon shows the energy left until the next trigger (vanilla OrbitPower pattern). Instanced: one per card played.
 /// </summary>
+[CustomID("PARRAIN-FLAMBE_POWER")]
 public class FlambePower : ParrainProjPower
 {
     private const int EnergyNeeded = 9;

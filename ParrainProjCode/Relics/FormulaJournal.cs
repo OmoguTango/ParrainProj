@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,6 +13,7 @@ using ParrainProj.ParrainProjCode.Cards;
 namespace ParrainProj.ParrainProjCode.Relics;
 
 /// <summary>Starting relic: at the start of each of the first 3 turns of combat, add a Composing to the hand.</summary>
+[CustomID("PARRAIN-FORMULA_JOURNAL")]
 public class FormulaJournal : ParrainProjRelic
 {
     private const string TurnsKey = "Turns";

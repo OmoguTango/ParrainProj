@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -9,6 +10,7 @@ using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-SECRETE")]
 public class Secrete() : ParrainProjCard(2,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self), ISillageGlowCard
@@ -20,8 +22,9 @@ public class Secrete() : ParrainProjCard(2,
         SillagePower.GetValue(Owner.Creature) < SillageThreshold ? SillageGlow.Primary : SillageGlow.None;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromPower<SillagePower>(),
         HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
-        HoverTipFactory.FromCard<Feint>()
+        HoverTipFactory.FromCard<Feint>(IsUpgraded)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

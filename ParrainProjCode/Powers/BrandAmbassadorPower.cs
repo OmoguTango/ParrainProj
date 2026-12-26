@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -9,6 +10,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// The next Amount cards the owner plays cost 0. Vanilla FreeSkillPower for any card type: Late cost hook for cards
 /// in Hand/Play, one stack used per play in BeforeCardPlayed, kept across turns until used.
 /// </summary>
+[CustomID("PARRAIN-BRAND_AMBASSADOR_POWER")]
 public class BrandAmbassadorPower : ParrainProjPower
 {
     public override PowerType Type => PowerType.Buff;

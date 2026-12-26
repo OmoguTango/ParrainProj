@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -7,6 +8,7 @@ using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-CARNIVAL")]
 public class Carnival() : ParrainProjCard(1,
     CardType.Power, CardRarity.Uncommon,
     TargetType.Self)
@@ -16,8 +18,9 @@ public class Carnival() : ParrainProjCard(1,
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromCard<Fouette>(),
-        HoverTipFactory.FromCard<Esquive>()
+        HoverTipFactory.FromPower<SillagePower>(),
+        HoverTipFactory.FromCard<Fouette>(IsUpgraded),
+        HoverTipFactory.FromCard<Esquive>(IsUpgraded)
     ];
 
     // A power can't see its source card's upgrade, so the upgraded card applies its own power.

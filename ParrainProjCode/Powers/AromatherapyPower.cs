@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -9,6 +10,7 @@ using ParrainProj.ParrainProjCode.Cards;
 namespace ParrainProj.ParrainProjCode.Powers;
 
 /// <summary>At the start of the owner's turn, add Amount Essential Oil Mists to their hand.</summary>
+[CustomID("PARRAIN-AROMATHERAPY_POWER")]
 public class AromatherapyPower : ParrainProjPower
 {
     public override PowerType Type => PowerType.Buff;
@@ -17,7 +19,7 @@ public class AromatherapyPower : ParrainProjPower
     /// <summary>Whether the added cards are upgraded; see <see cref="AromatherapyPowerEnhanced"/>.</summary>
     protected virtual bool AddsUpgradedCards => false;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<EssentialOilMist>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<EssentialOilMist>(AddsUpgradedCards)];
 
     public override async Task AfterEnergyReset(Player player)
     {

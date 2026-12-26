@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -12,6 +13,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// At the start of the owner's turn, add Amount Fouettés to their hand if Sillage is odd (1/3/5),
 /// otherwise Amount Esquives.
 /// </summary>
+[CustomID("PARRAIN-CARNIVAL_POWER")]
 public class CarnivalPower : ParrainProjPower
 {
     public override PowerType Type => PowerType.Buff;
@@ -21,8 +23,8 @@ public class CarnivalPower : ParrainProjPower
     protected virtual bool AddsUpgradedCards => false;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromCard<Fouette>(),
-        HoverTipFactory.FromCard<Esquive>()
+        HoverTipFactory.FromCard<Fouette>(AddsUpgradedCards),
+        HoverTipFactory.FromCard<Esquive>(AddsUpgradedCards)
     ];
 
     public override async Task AfterEnergyReset(Player player)

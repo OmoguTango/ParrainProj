@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -7,6 +8,7 @@ using ParrainProj.ParrainProjCode.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-HARMONIZE")]
 public class Harmonize() : ParrainProjCard(0,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self), ISillageGlowCard
@@ -17,8 +19,9 @@ public class Harmonize() : ParrainProjCard(0,
         SillagePower.GetValue(Owner.Creature) == SillageTarget ? SillageGlow.Primary : SillageGlow.Secondary;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromCard<Fouette>(),
-        HoverTipFactory.FromCard<Esquive>()
+        HoverTipFactory.FromPower<SillagePower>(),
+        HoverTipFactory.FromCard<Fouette>(IsUpgraded),
+        HoverTipFactory.FromCard<Esquive>(IsUpgraded)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

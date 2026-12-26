@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -10,6 +11,7 @@ using ParrainProj.ParrainProjCode.Piles;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-CHASSE")]
 public class Chasse() : ParrainProjCard(1,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy)

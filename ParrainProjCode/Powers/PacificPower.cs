@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -10,6 +11,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// At the end of the owner's turn, if they played fewer than PlayLimit cards this turn,
 /// they draw Amount additional cards at the start of the next turn.
 /// </summary>
+[CustomID("PARRAIN-PACIFIC_POWER")]
 public class PacificPower : ParrainProjPower
 {
     private const int PlayLimit = 5;

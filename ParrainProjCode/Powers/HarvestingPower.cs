@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -12,6 +13,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// Every AttacksNeeded Attacks the owner plays, add Amount Composings to their hand.
 /// The icon shows the Attacks left until the next Composing (vanilla AutomationPower pattern). Instanced: one per card played.
 /// </summary>
+[CustomID("PARRAIN-HARVESTING_POWER")]
 public class HarvestingPower : ParrainProjPower
 {
     private const int AttacksNeeded = 3;
@@ -32,7 +34,7 @@ public class HarvestingPower : ParrainProjPower
     /// <summary>Whether the added cards are upgraded; see <see cref="HarvestingPowerEnhanced"/>.</summary>
     protected virtual bool AddsUpgradedCards => false;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Composing>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Composing>(AddsUpgradedCards)];
 
     protected override object InitInternalData() => new Data();
 

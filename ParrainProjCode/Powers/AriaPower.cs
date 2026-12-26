@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -11,6 +12,7 @@ namespace ParrainProj.ParrainProjCode.Powers;
 /// Every EnergyNeeded energy the owner spends, add Amount Flow in Rhythms to their hand.
 /// The icon shows the energy left until the next trigger (vanilla OrbitPower pattern). Instanced: one per card played.
 /// </summary>
+[CustomID("PARRAIN-ARIA_POWER")]
 public class AriaPower : ParrainProjPower
 {
     private const int EnergyNeeded = 3;

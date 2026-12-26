@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -6,6 +7,7 @@ using ParrainProj.ParrainProjCode.Piles;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-SYNERGY")]
 public class Synergy() : ParrainProjCard(1,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)

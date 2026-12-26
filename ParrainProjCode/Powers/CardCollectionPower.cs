@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -11,6 +12,7 @@ using ParrainProj.ParrainProjCode.Keywords;
 namespace ParrainProj.ParrainProjCode.Powers;
 
 /// <summary>The first Amount cards with Stay on Field the owner plays each turn each add a 0-cost copy of themselves to the hand.</summary>
+[CustomID("PARRAIN-CARD_COLLECTION_POWER")]
 public class CardCollectionPower : ParrainProjPower
 {
     public override PowerType Type => PowerType.Buff;

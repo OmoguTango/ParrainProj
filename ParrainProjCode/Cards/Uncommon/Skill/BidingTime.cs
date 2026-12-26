@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -6,6 +7,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-BIDING_TIME")]
 public class BidingTime() : ParrainProjFieldCard(2,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
@@ -16,7 +18,7 @@ public class BidingTime() : ParrainProjFieldCard(2,
     protected override FieldExpiry Expiry => FieldExpiry.CardsPlayed;
     protected override int FieldDuration => PlaysToLeaveField;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Esquive>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Esquive>(IsUpgraded)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {

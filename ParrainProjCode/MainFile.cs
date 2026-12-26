@@ -23,6 +23,7 @@ public partial class MainFile : Node
 
         CustomPiles.RegisterCustomPile(FieldPile.FieldType, () => new FieldPile());
         NSillageBar.Register();
+        NFieldPileButton.Register();
 
         Harmony harmony = new(ModId);
 

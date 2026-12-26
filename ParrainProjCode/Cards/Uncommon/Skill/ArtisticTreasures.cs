@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -6,6 +7,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace ParrainProj.ParrainProjCode.Cards;
 
+[CustomID("PARRAIN-ARTISTIC_TREASURES")]
 public class ArtisticTreasures() : ParrainProjCard(0,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)

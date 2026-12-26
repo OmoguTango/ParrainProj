@@ -1,3 +1,4 @@
+using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -9,6 +10,7 @@ using ParrainProj.ParrainProjCode.Keywords;
 namespace ParrainProj.ParrainProjCode.Powers;
 
 /// <summary>Whenever the owner plays a card with Stay on Field, gain Amount block.</summary>
+[CustomID("PARRAIN-EXPERIENCED_PLAYER_POWER")]
 public class ExperiencedPlayerPower : ParrainProjPower
 {
     public override PowerType Type => PowerType.Buff;
