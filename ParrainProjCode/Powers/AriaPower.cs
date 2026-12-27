@@ -31,7 +31,10 @@ public class AriaPower : ParrainProjPower
 
     public override int DisplayAmount => EnergyNeeded - GetInternalData<Data>().energySpent % EnergyNeeded;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<FlowInRhythm>()];
+    /// <summary>Whether the added cards are upgraded; see <see cref="AriaPowerEnhanced"/>.</summary>
+    protected virtual bool AddsUpgradedCards => false;
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<FlowInRhythm>(AddsUpgradedCards)];
 
     protected override object InitInternalData() => new Data();
 
@@ -52,7 +55,12 @@ public class AriaPower : ParrainProjPower
         Flash();
         List<CardModel> cards = [];
         for (int i = 0; i < triggers * Amount; i++)
-            cards.Add(CombatState.CreateCard<FlowInRhythm>(Owner.Player));
+        {
+            CardModel flow = CombatState.CreateCard<FlowInRhythm>(Owner.Player);
+            if (AddsUpgradedCards)
+                CardCmd.Upgrade(flow);
+            cards.Add(flow);
+        }
         await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Hand, Owner.Player);
     }
 }

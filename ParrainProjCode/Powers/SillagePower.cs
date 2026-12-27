@@ -43,11 +43,11 @@ public class SillagePower : ParrainProjPower
     }
 
     // Fires before RemoveAllPowersAfterDeath, so Owner is still valid here.
-    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
     {
         if (creature == Owner && !wasRemovalPrevented)
             WithBar(bar => bar.FadeOut());
-        return base.AfterDeath(choiceContext, creature, wasRemovalPrevented, deathAnimLength);
+        return base.AfterDeath(choiceContext, creature, source, wasRemovalPrevented, deathAnimLength);
     }
 
     private void PushValueToBar() => WithBar(bar => bar.SetValue(Amount));

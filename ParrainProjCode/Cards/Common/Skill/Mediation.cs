@@ -17,13 +17,15 @@ public class Mediation() : ParrainProjFieldCard(1,
     TargetType.Self)
 {
     private const int DazedPerTurn = 1;
-    private const int PlaysToLeaveField = 15;
+    private const string PlaysKey = "Plays";
 
     protected override FieldExpiry Expiry => FieldExpiry.CardsPlayed;
-    protected override int FieldDuration => PlaysToLeaveField;
+    protected override int FieldDuration => DynamicVars[PlaysKey].IntValue;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(10M, ValueProp.Move)
+        new BlockVar(10M, ValueProp.Move),
+        // Cards played (after this one) before it moves to the Discard Pile.
+        new DynamicVar(PlaysKey, 12M)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Dazed>()];
@@ -42,5 +44,9 @@ public class Mediation() : ParrainProjFieldCard(1,
         CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Draw, Owner, CardPilePosition.Random));
     }
 
-    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2M);
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Block.UpgradeValueBy(2M);
+        DynamicVars[PlaysKey].UpgradeValueBy(-3M);
+    }
 }

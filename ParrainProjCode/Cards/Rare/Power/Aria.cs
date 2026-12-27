@@ -19,12 +19,17 @@ public class Aria() : ParrainProjCard(1,
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         EnergyHoverTip,
-        HoverTipFactory.FromCard<FlowInRhythm>()
+        HoverTipFactory.FromCard<FlowInRhythm>(IsUpgraded)
     ];
 
+    // A power can't see its source card's upgrade, so the upgraded card applies its own power, which adds
+    // upgraded Flow in Rhythms. Upgrading has no other effect (it used to add Innate until 2026-12-27).
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
-        => await CommonActions.ApplySelf<AriaPower>(choiceContext, this);
-
-    // Vanilla Afterimage/Aggression.
-    protected override void OnUpgrade() => AddKeyword(CardKeyword.Innate);
+    {
+        int amount = DynamicVars[nameof(AriaPower)].IntValue;
+        if (IsUpgraded)
+            await CommonActions.ApplySelf<AriaPowerEnhanced>(choiceContext, this, amount);
+        else
+            await CommonActions.ApplySelf<AriaPower>(choiceContext, this, amount);
+    }
 }
