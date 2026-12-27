@@ -1,12 +1,12 @@
 # Parrain
 
-*[中文说明见下方](#中文说明)*
+*[中文说明见下方](#parrain-1)*
 
 A fan-made character mod for **Slay the Spire 2** featuring Parrain, a character from the Japanese manga *Hetalia World☆Stars Gangsta*. It adds him as a new playable character with his own card pool, starting relic and mechanics.
 
 This is an unofficial fan-made mod. All rights to the original work belong to its original author.
 
-**Current version:** v0.1.0 · requires BaseLib 3.4.7 or newer
+**Latest version:** v0.1.1-beta (recommended; needs the game's Steam beta branch) · v0.1.0 for the official game release · requires BaseLib 3.4.7 or newer
 
 > A District Leader from a filthy otherworld.
 > Master of the District's martial arts. Carried cards appear to possess special effects.
@@ -49,6 +49,15 @@ This is an unofficial fan-made mod. All rights to the original work belong to it
 
 ## Installation
 
+Download the zip from the [Releases](https://github.com/OmoguTango/ParrainProj/releases) page. Pick the one that matches your game branch, because a build for one branch freezes combat on the other:
+
+| Your game branch | Download |
+|---|---|
+| Steam beta branch | [v0.1.1-beta](https://github.com/OmoguTango/ParrainProj/releases/tag/v0.1.1-beta) — **latest, recommended** |
+| Official release (default) | [v0.1.0](https://github.com/OmoguTango/ParrainProj/releases/tag/v0.1.0) |
+
+To switch to the beta branch, right-click Slay the Spire 2 in Steam, choose **Properties → Betas**, and select the beta.
+
 1. Subscribe to BaseLib on the Steam Workshop.
 2. In Steam, right-click Slay the Spire 2 and choose **Manage → Browse local files**.
 3. Create a `mods` folder there if there isn't one already.
@@ -56,6 +65,12 @@ This is an unofficial fan-made mod. All rights to the original work belong to it
 5. Start the game and accept the mod prompt. Parrain appears on the character select screen.
 
 ## Version history
+
+### v0.1.1-beta (latest, game beta branch only)
+
+- Updated for the game's beta branch. On the beta, v0.1.0 freezes combat when Press the Attack, Flambé or Impromptu trigger.
+- **Mediation:** moves to your Discard Pile after you play 12 cards (was 15); 9 when upgraded.
+- **Aria:** upgrading now makes it add Flow in Rhythm+ instead of giving it Innate.
 
 ### v0.1.0
 
@@ -92,7 +107,7 @@ The game install is found automatically through Steam. If that fails, set `Sts2P
 
 本模组为非官方同人作品，版权归原作者所有。
 
-**当前版本：** v0.1.0 · 需要 BaseLib 3.4.7 或更高版本
+**最新版本：** v0.1.1-beta（推荐；需要游戏的 Steam 测试版分支）· 正式版游戏使用 v0.1.0 · 需要 BaseLib 3.4.7 或更高版本
 
 > 来自污秽异界的地区领袖。
 > 精通当地体术，随身携带的卡牌似乎有特殊效果。
@@ -135,6 +150,15 @@ The game install is found automatically through Steam. If that fails, set `Sts2P
 
 ### 安装
 
+从 [Releases](https://github.com/OmoguTango/ParrainProj/releases) 页面下载压缩包。请选择与你的游戏分支对应的版本，否则战斗会卡住：
+
+| 游戏分支 | 下载 |
+|---|---|
+| Steam 测试版（beta） | [v0.1.1-beta](https://github.com/OmoguTango/ParrainProj/releases/tag/v0.1.1-beta)——**最新，推荐** |
+| 正式版（默认） | [v0.1.0](https://github.com/OmoguTango/ParrainProj/releases/tag/v0.1.0) |
+
+切换到测试版：在 Steam 中右键杀戮尖塔2，选择 **属性 → 测试版**，然后选择测试版分支。
+
 1. 在 Steam 创意工坊订阅 BaseLib。
 2. 在 Steam 中右键杀戮尖塔2，选择 **管理 → 浏览本地文件**。
 3. 如果没有 `mods` 文件夹，请新建一个。
@@ -142,6 +166,12 @@ The game install is found automatically through Steam. If that fails, set `Sts2P
 5. 启动游戏并确认加载模组。Parrain 会出现在角色选择界面。
 
 ### 版本记录
+
+#### v0.1.1-beta（最新，仅限游戏测试版分支）
+
+- 适配游戏测试版分支。在测试版中，v0.1.0 会在乘胜追击、火焰烹调或即兴效果触发时导致战斗卡住。
+- **调解：** 累计打出 12 张卡牌后进入弃牌堆（原为 15 张）；升级后为 9 张。
+- **咏叹调：** 升级后改为加入随律而动+，不再获得固有。
 
 #### v0.1.0
 
